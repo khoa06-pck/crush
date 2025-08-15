@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mở chặn nhé?</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-image: url('https://i.imgur.com/6IUbEMl.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        h1 {
+            margin-top: 50px;
+            color: white;
+            text-shadow: 2px 2px 4px black;
+        }
+        .btn {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .no {
+            background-color: red;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <h1>Em có thể mở chặn anh được không? 🥺</h1>
+    <button class="btn yes" onclick="yesClick()">Có</button>
+    <button class="btn no" onmouseover="moveNo()">Không</button>
+
+    <script>
+        function moveNo() {
+            const btnNo = document.querySelector('.no');
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        function yesClick() {
+            document.body.innerHTML = `
+                <h1 style="color:white; text-shadow:2px 2px 4px black;">Cảm ơn Phúc nhiều nha 💖</h1>
+                <canvas id="canvas"></canvas>
+            `;
+            startFireworks();
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            function createFirework(x, y) {
+                const colors = ['red', 'yellow', 'blue', 'pink', 'white', 'orange'];
+                for (let i = 0; i < 50; i++) {
+                    particles.push({
+                        x: x,
+                        y: y,
+                        dx: Math.random() * 4 - 2,
+                        dy: Math.random() * 4 - 2,
+                        life: 100,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    p.life--;
+                    if (p.life <= 0) particles.splice(i, 1);
+                });
+                requestAnimationFrame(animate);
+            }
+
+            canvas.addEventListener('click', e => createFirework(e.clientX, e.clientY));
+            animate();
+            setInterval(() => {
+                createFirework(Math.random() * canvas.width, Math.random() * canvas.height);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
